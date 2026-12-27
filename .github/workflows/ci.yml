@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build VSIX (Release)
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: msbuild VaelShell.VS.sln /t:Restore /p:Configuration=Release
+
+      - name: Build VSIX
+        run: msbuild VaelShell.VS.sln /p:Configuration=Release
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaelShell-VSIX
+          path: |
+            src/VaelShell.VS/bin/Release/**/*.vsix
+            **/*.vsix
+          if-no-files-found: error

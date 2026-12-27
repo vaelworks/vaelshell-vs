@@ -1,0 +1,318 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "VaelShell",
+  "scopeName": "source.vsh",
+  "fileTypes": ["vsh", "vshm"],
+  "firstLineMatch": "^#!.*\\bvsh\\b",
+  "patterns": [
+    { "include": "#shebang" },
+    { "include": "#comments" },
+    { "include": "#attributes" },
+    { "include": "#declarations" },
+    { "include": "#heredocs" },
+    { "include": "#strings" },
+    { "include": "#builtin-prefix" },
+    { "include": "#module-paths" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#types" },
+    { "include": "#variables" },
+    { "include": "#durations" },
+    { "include": "#numbers" },
+    { "include": "#cli-flags" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "shebang": {
+      "name": "comment.line.number-sign.shebang.vsh",
+      "match": "\\A#!.*$"
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.vsh",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.vsh",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.vsh",
+          "match": "@(?:help|example|alias|index|in|desc|tab)\\b"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.function.vsh" },
+            "2": { "name": "entity.name.function.vsh" }
+          }
+        },
+        {
+          "match": "\\b(typedef)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.type.vsh" },
+            "2": { "name": "entity.name.type.vsh" }
+          }
+        }
+      ]
+    },
+    "heredocs": {
+      "patterns": [
+        {
+          "name": "string.unquoted.heredoc.vsh",
+          "begin": "<<(-?)'([A-Za-z_][A-Za-z0-9_]*)'",
+          "beginCaptures": {
+            "1": { "name": "keyword.operator.redirect.vsh" },
+            "2": { "name": "entity.name.tag.heredoc.vsh" }
+          },
+          "end": "^[ \\t]*\\2[ \\t]*$",
+          "patterns": [
+            { "include": "#string-escapes" }
+          ]
+        },
+        {
+          "name": "string.unquoted.heredoc.vsh",
+          "begin": "<<(-?)\"([A-Za-z_][A-Za-z0-9_]*)\"",
+          "beginCaptures": {
+            "1": { "name": "keyword.operator.redirect.vsh" },
+            "2": { "name": "entity.name.tag.heredoc.vsh" }
+          },
+          "end": "^[ \\t]*\\2[ \\t]*$",
+          "patterns": [
+            { "include": "#string-escapes" }
+          ]
+        },
+        {
+          "name": "string.unquoted.heredoc.vsh",
+          "begin": "<<(-?)([A-Za-z_][A-Za-z0-9_]*)",
+          "beginCaptures": {
+            "1": { "name": "keyword.operator.redirect.vsh" },
+            "2": { "name": "entity.name.tag.heredoc.vsh" }
+          },
+          "end": "^[ \\t]*\\2[ \\t]*$",
+          "patterns": [
+            { "include": "#string-escapes" },
+            { "include": "#string-interpolation" }
+          ]
+        }
+      ]
+    },
+    "module-paths": {
+      "match": "\\b((?:std|win|linux|darwin)/)([A-Za-z_][A-Za-z0-9_-]*(?:/[A-Za-z_][A-Za-z0-9_-]*)*)(?:@[^\\s]+)?",
+      "captures": {
+        "1": { "name": "support.namespace.module.vsh" },
+        "2": { "name": "entity.name.module.vsh" }
+      }
+    },
+    "builtin-prefix": {
+      "match": "\\b(builtin)(:)([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "keyword.other.builtin.vsh" },
+        "2": { "name": "punctuation.separator.colon.vsh" },
+        "3": { "name": "support.function.builtin.vsh" }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.vsh",
+          "match": "\\b(?:if|else|switch|case|default|fallthrough|match|for|in|while|break|continue|return|try|catch|defer)\\b"
+        },
+        {
+          "name": "keyword.declaration.vsh",
+          "match": "\\b(?:var|let|const|fn|typedef)\\b"
+        },
+        {
+          "name": "keyword.other.module.vsh",
+          "match": "\\b(?:import|export|source|module|unset)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.vsh",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.vsh",
+          "match": "\\b(?:null|undefined)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.vsh",
+          "match": "\\b(?:string|long|double|bool|binary|duration|datetime|list|record|object|slice|secret|result|error|any|void|semver|block)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.language.reserved.vsh",
+          "match": "\\$(?:env|host|globals|args|PWD|CWD|LAST_EXIT_CODE|SCRIPT_DIR|SCRIPT_FILE|IS_INTERACTIVE)\\b"
+        },
+        {
+          "name": "variable.other.vsh",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.vsh",
+          "begin": "'",
+          "end": "'"
+        },
+        {
+          "name": "string.quoted.double.vsh",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "include": "#string-escapes" },
+            { "include": "#string-interpolation" }
+          ]
+        },
+        {
+          "name": "string.template.backtick.vsh",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            { "include": "#string-escapes" },
+            { "include": "#string-interpolation" }
+          ]
+        }
+      ]
+    },
+    "string-escapes": {
+      "name": "constant.character.escape.vsh",
+      "match": "\\\\(?:[ntr\"'`$\\\\e]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4})"
+    },
+    "string-interpolation": {
+      "patterns": [
+        {
+          "name": "meta.embedded.expression.vsh",
+          "begin": "\\$\\{",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.vsh" }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.vsh" }
+          },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        },
+        {
+          "name": "meta.embedded.expression.vsh",
+          "begin": "\\$\\[",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.vsh" }
+          },
+          "end": "\\]",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.vsh" }
+          },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        },
+        {
+          "name": "meta.embedded.command.vsh",
+          "begin": "\\$\\(",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.vsh" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.vsh" }
+          },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        },
+        {
+          "include": "#variables"
+        }
+      ]
+    },
+    "durations": {
+      "name": "constant.numeric.duration.vsh",
+      "match": "\\b[0-9]+(?:ms|s|m|h)\\b"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.vsh",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.vsh",
+          "match": "\\b(?:0x[0-9A-Fa-f]+|[0-9]+)\\b"
+        }
+      ]
+    },
+    "cli-flags": {
+      "patterns": [
+        {
+          "name": "variable.parameter.option.long.vsh",
+          "match": "(?<=\\s|^)--[A-Za-z][A-Za-z0-9-]*"
+        },
+        {
+          "name": "variable.parameter.option.short.vsh",
+          "match": "(?<=\\s|^)-[A-Za-z]\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.redirect.vsh",
+          "match": "2>&1|1>&2|&>>|&>|2>>|2>|<<<|<<|>>|>|<"
+        },
+        {
+          "name": "keyword.operator.assignment.vsh",
+          "match": ":=|\\+=|-="
+        },
+        {
+          "name": "keyword.operator.arrow.vsh",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.range.vsh",
+          "match": "\\.\\.\\.|\\.\\.=|\\.\\."
+        },
+        {
+          "name": "keyword.operator.logical.vsh",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.pipe.vsh",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.comparison.vsh",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.arithmetic.vsh",
+          "match": "[+\\-*/%=?:]"
+        }
+      ]
+    }
+  }
+}

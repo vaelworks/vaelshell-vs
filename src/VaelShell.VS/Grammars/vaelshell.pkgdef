@@ -1,0 +1,5 @@
+; Registers the bundled VaelShell TextMate grammar (Grammars\vaelshell.tmLanguage.json
+; and Grammars\language-configuration.json) with Visual Studio's TextMate service,
+; so .vsh / .vshm files are highlighted without any manual setup.
+[$RootKey$\TextMate\Repositories]
+"VaelShell"="$PackageFolder$\Grammars"
