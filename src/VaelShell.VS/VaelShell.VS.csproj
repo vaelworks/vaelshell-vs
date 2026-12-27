@@ -8,7 +8,9 @@
     <AssemblyName>VaelShell.VS</AssemblyName>
     <LangVersion>latest</LangVersion>
     <!-- VSIX configuration -->
-    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <!-- MEF-only extension (no VS Package class): ship the hand-written
+         Grammars\vaelshell.pkgdef instead of a generated pkgdef. -->
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <IncludeDebugSymbolsInVSIXContainer>true</IncludeDebugSymbolsInVSIXContainer>
     <IncludeDebugSymbolsInLocalVSIXDeployment>true</IncludeDebugSymbolsInLocalVSIXDeployment>
