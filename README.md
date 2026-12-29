@@ -9,7 +9,7 @@ and document symbols.
 This repository is the standalone home of the Visual Studio integration. In
 the main VaelShell repo it is consumed as the
 `editors/visual-studio` git submodule:
-[`vaelworks/vaelshell-vs`](https://github.com/vaelworks/vaelshell-vs).
+[`vaelworks/vaelshell-vs-plugin`](https://github.com/vaelworks/vaelshell-vs-plugin).
 
 ## What you get
 
