@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": [
+    "Coding"
+  ],
+  "identity": {
+    "internalName": "vaelshell-vs"
+  },
+  "overview": "README.md",
+  "priceCategory": "free",
+  "publisher": "vaelworks",
+  "private": false,
+  "qna": true,
+  "repo": "https://github.com/vaelworks/vaelshell-vs-plugin"
+}
