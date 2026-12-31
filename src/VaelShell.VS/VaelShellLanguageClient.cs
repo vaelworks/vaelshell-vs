@@ -12,7 +12,7 @@ namespace VaelShell.VS
 {
     /// <summary>
     /// Language Server client for VaelShell. Visual Studio activates it for
-    /// <c>vaelshell</c> content (<c>.vsh</c> / <c>.vshm</c> files); activation spawns
+    /// <c>vaelshell</c> content (<c>.vsh</c> / <c>.vash</c> / <c>.vshm</c> files); activation spawns
     /// <c>vsh lsp</c> (or <c>%VSH_LSP_PATH%</c> when set) and speaks LSP to it over the
     /// process's redirected stdin/stdout, giving diagnostics, completions, hover,
     /// and document symbols.
@@ -39,7 +39,7 @@ namespace VaelShell.VS
         public object InitializationOptions => null;
 
         /// <inheritdoc />
-        public IEnumerable<string> FilesToWatch => new[] { "**/*.vsh", "**/*.vshm" };
+        public IEnumerable<string> FilesToWatch => new[] { "**/*.vsh", "**/*.vash", "**/*.vshm" };
 
         /// <inheritdoc />
         public bool ShowNotificationOnInitializeFailed => true;

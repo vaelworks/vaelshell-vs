@@ -1,7 +1,7 @@
 # VaelShell (`vsh`) for Visual Studio
 
 Visual Studio 2022/2026 (17.0–19.0, amd64 + arm64) extension for
-[VaelShell](https://github.com/vaelworks/vaelshell) (`.vsh` / `.vshm` scripts):
+[VaelShell](https://github.com/vaelworks/vaelshell) (`.vsh` / `.vash` / `.vshm` scripts):
 bundled TextMate syntax highlighting **plus** a Language Server client
 (`ILanguageClient`) that spawns `vsh lsp` for diagnostics, completions, hover,
 and document symbols.
@@ -15,7 +15,7 @@ the main VaelShell repo it is consumed as the
 
 | Piece | File | Role |
 | --- | --- | --- |
-| Content type | `src/VaelShell.VS/VaelShellContentDefinition.cs` | Exports the `vaelshell` content type (based on `CodeRemoteContentDefinition`) and maps `.vsh` / `.vshm` to it. |
+| Content type | `src/VaelShell.VS/VaelShellContentDefinition.cs` | Exports the `vaelshell` content type (based on `CodeRemoteContentDefinition`) and maps `.vsh` / `.vash` / `.vshm` to it. |
 | Language client | `src/VaelShell.VS/VaelShellLanguageClient.cs` | `[ContentType("vaelshell")] [Export(typeof(ILanguageClient))]`; spawns `vsh lsp` (or `%VSH_LSP_PATH%`) over redirected stdin/stdout. |
 | TextMate grammar | `src/VaelShell.VS/Grammars/vaelshell.tmLanguage.json` | Verbatim copy of `editors/vscode/syntaxes/vaelshell.tmLanguage.json` from the main repo. |
 | Language configuration | `src/VaelShell.VS/Grammars/language-configuration.json` | Verbatim copy of `editors/vscode/language-configuration.json` from the main repo. |
@@ -42,7 +42,7 @@ maintains no separate grammar.
    - **Build it yourself** (see [Build](#build)).
 2. Double-click the `.vsix` (or run `VaelShell.VS.vsix` from a terminal) and
    confirm installation into your Visual Studio instance.
-3. Restart Visual Studio, open any `.vsh` / `.vshm` file (or a file whose first
+3. Restart Visual Studio, open any `.vsh` / `.vash` / `.vshm` file (or a file whose first
    line is `#!/usr/bin/env vsh`), and confirm highlighting plus, with `vsh`
    available, LSP squiggles/completions/hover.
 
@@ -113,7 +113,7 @@ cp-all("editors/vscode", "$host.HOME/.vs/Extensions/vaelshell")
 ## Troubleshooting
 
 - **No highlighting after VSIX install:** restart Visual Studio (extensions
-  and TextMate repositories load at startup); confirm the `.vsh`/`.vshm` file
+  and TextMate repositories load at startup); confirm the `.vsh`/`.vash`/`.vshm` file
   opened is recognised (`vaelshell` status-bar language).
 - **`vsh lsp` fails to start:** the client shows a notification on initialise
   failure. Put `vsh` on `PATH` (e.g. `blood build vaelshell.cli.main -o .\vsh.exe`

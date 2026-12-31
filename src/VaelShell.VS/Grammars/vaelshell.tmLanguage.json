@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "VaelShell",
   "scopeName": "source.vsh",
-  "fileTypes": ["vsh", "vshm"],
+  "fileTypes": ["vsh", "vash", "vshm"],
   "firstLineMatch": "^#!.*\\bvsh\\b",
   "patterns": [
     { "include": "#shebang" },

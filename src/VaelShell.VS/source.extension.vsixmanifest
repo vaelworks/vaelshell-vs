@@ -3,7 +3,7 @@
   <Metadata>
     <Identity Id="Vaelworks.VaelShell" Version="1.0.0" Language="en-US" Publisher="Vaelworks" />
     <DisplayName>VaelShell (vsh)</DisplayName>
-    <Description xml:space="preserve">VaelShell (.vsh / .vshm) support for Visual Studio 2022/2026: TextMate syntax highlighting (bundled vaelshell.tmLanguage.json grammar) plus a Language Server client that spawns `vsh lsp` for diagnostics, completions, hover, and document symbols. Requires `vsh` on PATH (or set %VSH_LSP_PATH% to its full path).</Description>
+    <Description xml:space="preserve">VaelShell (.vsh / .vash / .vshm) support for Visual Studio 2022/2026: TextMate syntax highlighting (bundled vaelshell.tmLanguage.json grammar) plus a Language Server client that spawns `vsh lsp` for diagnostics, completions, hover, and document symbols. Requires `vsh` on PATH (or set %VSH_LSP_PATH% to its full path).</Description>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
